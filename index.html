@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>InventoryOS - Stock Management System</title>
+    <link rel="stylesheet" href="CSS/index.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="main-header">
+        <div class="header-content">
+            <div class="logo-section">
+                <div class="logo-icon">
+                    <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
+                        <rect x="4" y="4" width="10" height="10" stroke="currentColor" stroke-width="2"/>
+                        <rect x="18" y="4" width="10" height="10" stroke="currentColor" stroke-width="2"/>
+                        <rect x="4" y="18" width="10" height="10" stroke="currentColor" stroke-width="2"/>
+                        <rect x="18" y="18" width="10" height="10" stroke="currentColor" stroke-width="2"/>
+                    </svg>
+                </div>
+                <h1 class="logo-text">InventoryOS</h1>
+            </div>
+            <div class="header-status">
+                <span class="status-indicator">SYSTEM ACTIVE</span>
+                <span class="timestamp" id="currentTime"></span>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <div class="container">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <nav class="nav-menu">
+                <button class="nav-item active" data-section="dashboard">
+                    <span class="nav-icon">◆</span>
+                    <span class="nav-label">Dashboard</span>
+                </button>
+                <button class="nav-item" data-section="inventory">
+                    <span class="nav-icon">▦</span>
+                    <span class="nav-label">Inventory</span>
+                </button>
+                <button class="nav-item" data-section="add-item">
+                    <span class="nav-icon">+</span>
+                    <span class="nav-label">Add Item</span>
+                </button>
+                <button class="nav-item" data-section="analytics">
+                    <span class="nav-icon">◢</span>
+                    <span class="nav-label">Analytics</span>
+                </button>
+                <button class="nav-item" data-section="settings">
+                    <span class="nav-icon">⚙</span>
+                    <span class="nav-label">Settings</span>
+                </button>
+            </nav>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            <!-- Dashboard Section -->
+            <section class="content-section active" id="dashboard">
+                <div class="section-header">
+                    <h2 class="section-title">System Dashboard</h2>
+                    <button class="btn-refresh" id="refreshDashboard">
+                        <span class="btn-icon">↻</span>
+                        Refresh
+                    </button>
+                </div>
+
+                <!-- Stats Grid -->
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-header">Total Items</div>
+                        <div class="stat-value" id="totalItems">0</div>
+                        <div class="stat-change positive">+12% from last week</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-header">Low Stock Alerts</div>
+                        <div class="stat-value warning" id="lowStock">0</div>
+                        <div class="stat-change negative">Attention required</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-header">Total Value</div>
+                        <div class="stat-value" id="totalValue">₹0</div>
+                        <div class="stat-change positive">+8% growth</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-header">Categories</div>
+                        <div class="stat-value" id="totalCategories">0</div>
+                        <div class="stat-change neutral">Active</div>
+                    </div>
+                </div>
+
+                <!-- Recent Activity -->
+                <div class="activity-section">
+                    <h3 class="subsection-title">Recent Activity</h3>
+                    <div class="activity-list" id="activityList">
+                        <div class="activity-item">
+                            <div class="activity-indicator"></div>
+                            <div class="activity-content">
+                                <div class="activity-text">System initialized</div>
+                                <div class="activity-time">Just now</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Inventory Section -->
+            <section class="content-section" id="inventory">
+                <div class="section-header">
+                    <h2 class="section-title">Inventory Management</h2>
+                    <div class="header-controls">
+                        <input type="text" class="search-input" id="searchInventory" placeholder="Search inventory...">
+                        <button class="btn-filter" id="filterBtn">
+                            <span class="btn-icon">⊟</span>
+                            Filter
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Inventory Table -->
+                <div class="table-container">
+                    <table class="inventory-table">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Item Name</th>
+                                <th>Category</th>
+                                <th>Quantity</th>
+                                <th>Unit Price</th>
+                                <th>Total Value</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="inventoryTableBody">
+                            <tr class="empty-state">
+                                <td colspan="8">No items in inventory. Add your first item to get started.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Add Item Section -->
+            <section class="content-section" id="add-item">
+                <div class="section-header">
+                    <h2 class="section-title">Add New Item</h2>
+                </div>
+
+                <div class="form-container">
+                    <form id="addItemForm" class="item-form">
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label class="form-label" for="itemName">Item Name</label>
+                                <input type="text" id="itemName" class="form-input" placeholder="Enter item name" required>
+                            </div>
+
+                            <div class="form-group">
+                                <label class="form-label" for="itemCategory">Category</label>
+                                <select id="itemCategory" class="form-input" required>
+                                    <option value="">Select category</option>
+                                    <option value="electronics">Electronics</option>
+                                    <option value="furniture">Furniture</option>
+                                    <option value="supplies">Office Supplies</option>
+                                    <option value="tools">Tools & Equipment</option>
+                                    <option value="other">Other</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label class="form-label" for="itemQuantity">Quantity</label>
+                                <input type="number" id="itemQuantity" class="form-input" placeholder="0" min="0" required>
+                            </div>
+
+                            <div class="form-group">
+                                <label class="form-label" for="itemPrice">Unit Price (₹)</label>
+                                <input type="number" id="itemPrice" class="form-input" placeholder="0.00" step="0.01" min="0" required>
+                            </div>
+
+                            <div class="form-group">
+                                <label class="form-label" for="itemSKU">SKU Code</label>
+                                <input type="text" id="itemSKU" class="form-input" placeholder="XXXX-XXXX">
+                            </div>
+
+                            <div class="form-group">
+                                <label class="form-label" for="itemMinStock">Minimum Stock Level</label>
+                                <input type="number" id="itemMinStock" class="form-input" placeholder="0" min="0">
+                            </div>
+                        </div>
+
+                        <div class="form-group full-width">
+                            <label class="form-label" for="itemDescription">Description</label>
+                            <textarea id="itemDescription" class="form-textarea" rows="3" placeholder="Enter item description (optional)"></textarea>
+                        </div>
+
+                        <div class="form-actions">
+                            <button type="button" class="btn-secondary" id="resetForm">Reset</button>
+                            <button type="submit" class="btn-primary">
+                                <span class="btn-icon">+</span>
+                                Add to Inventory
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </section>
+
+            <!-- Analytics Section -->
+            <section class="content-section" id="analytics">
+                <div class="section-header">
+                    <h2 class="section-title">Analytics & Reports</h2>
+                </div>
+
+                <div class="analytics-grid">
+                    <div class="chart-card">
+                        <h3 class="chart-title">Inventory by Category</h3>
+                        <div class="chart-placeholder" id="categoryChart">
+                            <div class="placeholder-text">Chart data will appear here</div>
+                        </div>
+                    </div>
+
+                    <div class="chart-card">
+                        <h3 class="chart-title">Stock Value Trends</h3>
+                        <div class="chart-placeholder" id="valueChart">
+                            <div class="placeholder-text">Chart data will appear here</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="report-section">
+                    <h3 class="subsection-title">Quick Reports</h3>
+                    <div class="report-buttons">
+                        <button class="report-btn">
+                            <span class="btn-icon">▤</span>
+                            Export Inventory List
+                        </button>
+                        <button class="report-btn">
+                            <span class="btn-icon">△</span>
+                            Low Stock Report
+                        </button>
+                        <button class="report-btn">
+                            <span class="btn-icon">◇</span>
+                            Value Analysis
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Settings Section -->
+            <section class="content-section" id="settings">
+                <div class="section-header">
+                    <h2 class="section-title">System Settings</h2>
+                </div>
+
+                <div class="settings-container">
+                    <div class="settings-group">
+                        <h3 class="settings-group-title">General Settings</h3>
+                        <div class="settings-item">
+                            <label class="settings-label">
+                                <span>Currency Symbol</span>
+                                <input type="text" class="settings-input small" value="₹" maxlength="3">
+                            </label>
+                        </div>
+                        <div class="settings-item">
+                            <label class="settings-label">
+                                <span>Low Stock Threshold</span>
+                                <input type="number" class="settings-input small" value="10" min="1">
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="settings-group">
+                        <h3 class="settings-group-title">Data Management</h3>
+                        <div class="settings-actions">
+                            <button class="btn-danger" id="clearAllData">
+                                <span class="btn-icon">⚠</span>
+                                Clear All Data
+                            </button>
+                            <button class="btn-secondary">
+                                <span class="btn-icon">↓</span>
+                                Export Data
+                            </button>
+                            <button class="btn-secondary">
+                                <span class="btn-icon">↑</span>
+                                Import Data
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="JS/index.js"></script>
+</body>
+</html>
