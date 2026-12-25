@@ -1,0 +1,14 @@
+@media(max-width: 768px) {
+.dashboard-layout {
+flex-direction: column;
+}
+.sidebar {
+width: 100%;
+}
+.auth-container {
+flex-direction: column;
+}
+.main-content {
+padding: 20px;
+}
+}

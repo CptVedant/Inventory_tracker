@@ -1,0 +1,36 @@
+.auth-container {
+display: flex;
+min-height: 100vh;
+}
+.auth-left,
+.auth-right {
+flex: 1;
+display: flex;
+justify-content: center;
+align-items: center;
+flex-direction: column;
+}
+.auth-left {
+background: #0d0d0d;
+}
+.auth-left form {
+width: 80%;
+max-width: 400px;
+display: flex;
+flex-direction: column;
+gap: 15px;
+}
+.auth-right {
+background: linear-gradient(135deg, #00ffee, #00ff88);
+color: black;
+position: relative;
+overflow: hidden;
+}
+.glow-circle {
+width: 300px;
+height: 300px;
+background: rgba(255,255,255,0.4);
+border-radius: 50%;
+filter: blur(90px);
+position: absolute;
+}

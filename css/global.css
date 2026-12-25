@@ -1,0 +1,218 @@
+/* ========================================
+   InventoryOS - Industrial Utilitarian Theme
+   ======================================== */
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;700;900&family=Roboto+Mono:wght@300;400;500;600&display=swap');
+
+:root {
+    /* Colors - Industrial Palette */
+    --color-bg-primary: #0a0e17;
+    --color-bg-secondary: #151922;
+    --color-bg-tertiary: #1e252f;
+    --color-bg-elevated: #252d3a;
+    
+    --color-accent-primary: #00d9ff;
+    --color-accent-secondary: #00ffaa;
+    --color-accent-warning: #ffaa00;
+    --color-accent-danger: #ff3366;
+    
+    --color-text-primary: #e8edf4;
+    --color-text-secondary: #8b95a8;
+    --color-text-tertiary: #5a6478;
+    
+    --color-border: #2a3441;
+    --color-border-hover: #3a4656;
+    
+    /* Typography */
+    --font-display: 'Orbitron', sans-serif;
+    --font-body: 'Roboto Mono', monospace;
+    
+    /* Spacing */
+    --spacing-xs: 0.25rem;
+    --spacing-sm: 0.5rem;
+    --spacing-md: 1rem;
+    --spacing-lg: 1.5rem;
+    --spacing-xl: 2rem;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: var(--color-bg-primary);
+    color: var(--color-text-primary);
+    font-family: var(--font-body);
+    font-size: 0.875rem;
+    line-height: 1.5;
+    letter-spacing: -0.01em;
+}
+
+/* Master Layout Framework */
+.main-header {
+    background: var(--color-bg-secondary);
+    border-bottom: 1px solid var(--color-border);
+    padding: var(--spacing-md) var(--spacing-xl);
+}
+
+.header-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo-section {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-md);
+}
+
+.logo-icon {
+    color: var(--color-accent-primary);
+}
+
+.logo-text {
+    font-family: var(--font-display);
+    font-size: 1.25rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+}
+
+.header-status {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-md);
+    font-size: 0.75rem;
+}
+
+.status-indicator {
+    background: rgba(0, 255, 170, 0.1);
+    color: var(--color-accent-secondary);
+    border: 1px solid var(--color-accent-secondary);
+    padding: var(--spacing-xs) var(--spacing-sm);
+    font-weight: bold;
+}
+
+.container {
+    display: flex;
+    min-height: calc(100vh - 65px);
+}
+
+/* Redesigned Sidebar Layout */
+.sidebar {
+    width: 240px;
+    background: var(--color-bg-secondary);
+    border-right: 1px solid var(--color-border);
+    padding: var(--spacing-lg);
+}
+
+.nav-menu {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-xs);
+    list-style: none;
+}
+
+.nav-item a {
+    display: flex;
+    align-items: center;
+    padding: var(--spacing-sm) var(--spacing-md);
+    color: var(--color-text-secondary);
+    text-decoration: none;
+    border-left: 2px solid transparent;
+    transition: all 0.2s ease;
+}
+
+.nav-item.active a, .nav-item a:hover {
+    color: var(--color-text-primary);
+    background: var(--color-bg-tertiary);
+    border-left-color: var(--color-accent-primary);
+}
+
+.main-content {
+    flex: 1;
+    padding: var(--spacing-xl);
+}
+
+/* Uniform Functional Inputs & Control Buttons */
+input, select, textarea {
+    background: var(--color-bg-tertiary);
+    border: 1px solid var(--color-border);
+    color: var(--color-text-primary);
+    padding: var(--spacing-sm) var(--spacing-md);
+    font-family: var(--font-body);
+    font-size: 0.875rem;
+    transition: border-color 0.2s;
+}
+
+input:focus {
+    outline: none;
+    border-color: var(--color-accent-primary);
+}
+
+button {
+    font-family: var(--font-body);
+    font-size: 0.875rem;
+    font-weight: 500;
+    padding: var(--spacing-sm) var(--spacing-md);
+    cursor: pointer;
+    border: 1px solid transparent;
+    transition: all 0.2s ease;
+}
+
+.btn-primary {
+    background: var(--color-accent-primary);
+    color: var(--color-bg-primary);
+}
+.btn-primary:hover {
+    box-shadow: 0 0 15px rgba(0, 217, 255, 0.4);
+}
+
+.btn-danger {
+    background: rgba(255, 51, 102, 0.1);
+    border-color: var(--color-accent-danger);
+    color: var(--color-accent-danger);
+}
+.btn-danger:hover {
+    background: var(--color-accent-danger);
+    color: var(--color-text-primary);
+}
+
+/* Form Styles */
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-xs);
+    margin-bottom: var(--spacing-md);
+}
+
+.form-label {
+    font-size: 0.75rem;
+    color: var(--color-text-secondary);
+    text-transform: uppercase;
+}
+.data-table th + th, .data-table td + td {
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+}
+.data-table td:first-child {
+    overflow-wrap: anywhere;
+}
+#feedback:not(:empty) {
+    padding: 12px;
+    margin-bottom: 16px;
+    border-left: 3px solid cyan;
+    background: var(--color-bg-secondary);
+}
+@media (max-width: 768px) {
+    body .container { flex-direction: column; }
+    body .sidebar { width: 100%; min-height: auto; }
+    .sidebar .nav-menu { display: flex; flex-wrap: wrap; }
+    body .main-content { padding: 16px; min-width: 0; }
+    body .split-layout, body .metrics-grid { grid-template-columns: 1fr; }
+    .header-content { flex-wrap: wrap; gap: 8px; }
+    .header-status .status-indicator { display: none; }
+    body .data-table th, body .data-table td { padding: 8px 4px; font-size: 13px; }
+}
